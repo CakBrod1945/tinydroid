@@ -26,7 +26,7 @@ jobs:
       - name: Uji native Linux, screenshot
         continue-on-error: true
         run: |
-          timeout 60 ./target/quick/tinydroid --no-stats --sys image --data /tmp/td-data --app cakpos.apk --script "wait 10000; shot cakpos-native.png; mem" > cakpos-native.log 2>&1; echo "exit=$?"; tail -40 cakpos-native.log; ls -lh cakpos-native.png || true
+          timeout 90 ./target/quick/tinydroid --no-stats --sys image --data /tmp/td-data --app cakpos.apk --script "wait 3000; shot cakpos-native.png; tap 108 690; wait 15000; shot cakpos-launch.png; mem" > cakpos-native.log 2>&1; echo "exit=$?"; tail -60 cakpos-native.log; ls -lh cakpos-native.png cakpos-launch.png || true
       - name: Bangun versi browser dengan CakPos
         run: bash tools/web.sh image cakpos=cakpos.apk
       - uses: actions/upload-artifact@v4
@@ -35,5 +35,6 @@ jobs:
           path: |
             web/www
             cakpos-native.png
+            cakpos-launch.png
             cakpos-native.log
           if-no-files-found: warn
